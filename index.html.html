@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nemes Paul Adrian CV & Portfolio</title>
+    <!-- Google Fonts + simple reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 7 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #dfdfdf;
+            font-family: 'Inter', sans-serif;
+            color: #1a2c3e;
+            line-height: 1.45;
+            padding: 40px 24px;
+        }
+
+        .cv-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header area */
+        .header {
+            background: #0f2b3d !important;
+            color: #ffffff;
+            padding: 2rem 2.5rem;
+        }
+        .header a{
+            color:#ffffff;
+            text-decoration:none;
+        }
+        .name {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0.75rem 0 1rem 0;
+            font-size: 0.95rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .badge-row i {
+            width: 1.4rem;
+            margin-right: 6px;
+        }
+
+        .lang-tag {
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        /* main grid: two columns */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+        }
+
+        /* left sidebar */
+        .sidebar {
+            background: #f8fafc;
+            border-right: 1px solid #e2edf2;
+            padding: 2rem 1.8rem;
+        }
+
+        .right-content {
+            padding: 2rem 2rem 2rem 1.8rem;
+        }
+
+        /* full width sections (portfolio + about) */
+        .full-width-sections {
+            background: white;
+            padding: 0 2rem 2rem 2rem;
+            border-top: 1px solid #e2edf2;
+        }
+
+        /* section styles */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1e5c7e;
+            border-left: 4px solid #1e5c7e;
+            padding-left: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .skill-item {
+            background: white;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            border: 1px solid #dee7ec;
+            display: inline-block;
+            margin: 5px 6px 5px 0;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            width: 24px;
+            color: #1e5c7e;
+        }
+
+        .job-item {
+            margin-bottom: 2rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #0f2b3d;
+        }
+
+        .job-date {
+            font-size: 0.8rem;
+            background: #eef2f5;
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: #2c5a74;
+        }
+
+        .company {
+            font-weight: 600;
+            color: #41748e;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .job-desc {
+            padding-left: 1rem;
+            margin: 10px 0;
+        }
+
+        .job-desc li {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .media-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .media-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2edf2;
+            overflow: hidden;
+            flex: 1 1 220px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .media-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .media-card iframe, .media-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: none;
+            display: block;
+        }
+
+        .media-caption {
+            font-size: 0.7rem;
+            padding: 8px 10px;
+            background: #f9fbfd;
+            font-weight: 500;
+            color: #2c3e50;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .portfolio-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e4edf2;
+            padding: 0.8rem;
+            text-align: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .portfolio-card i {
+            font-size: 2.4rem;
+            color: #1e5c7e;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-card .port-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .portfolio-card .port-desc {
+            font-size: 0.7rem;
+            color: #4a6272;
+            margin-top: 4px;
+        }
+
+        .placeholder-img {
+            background: #eef3fa;
+            height: 180px !important;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: #2c6e8f;
+            font-size: 0.7rem;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .placeholder-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            background: #fefcf5;
+            padding: 1.2rem;
+            border-radius: 24px;
+            border-left: 5px solid #e3b87c;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e5c7e;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin: 0 2rem 1.5rem 2rem;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .print-btn:hover {
+            background: #0f3f57;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: #e0ecf3;
+        }
+
+        @media (max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2edf2;
+            }
+            .header {
+                padding: 1.5rem;
+            }
+            .name {
+                font-size: 2.2rem;
+            }
+            .full-width-sections {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+            }
+        }
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    .cv-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+    }
+    .header {
+        background: #0f2b3d !important;
+        color: white !important;
+        padding: 1rem 2rem !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .header a{
+        text-decoration: underline;
+    }
+    .print-btn {
+        display: none;
+    }
+
+    /* Hide video iframes, show fallback images */
+    .media-card video {
+        display: none !important;
+    }
+    .media-card .print-fallback {
+        display: block !important;
+        width: 100%;
+        height: auto;
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    .media-card img {
+        height: 160px !important;
+        object-fit: cover;
+        width: 100%;
+    }
+    .placeholder-img {
+        height: 180px !important;
+    }
+
+    /* Keep job items and portfolio cards together, but allow sidebar sections to break */
+    .job-item, .portfolio-grid, .about-text {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .section-title {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+    /* Allow sidebar sections to break across pages */
+    .sidebar .section {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+    /* Let main-grid flow naturally */
+    .main-grid {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+    .sidebar, .right-content {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    /* Portfolio grid */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1rem;
+    }
+    .portfolio-grid a {
+        text-decoration:none;
+    }
+    /* No extra page breaks */
+    .right-content, .job-item:first-of-type {
+        page-break-before: avoid;
+    }
+}
+    </style>
+</head>
+<body>
+<div class="cv-container">
+    <div class="header">
+        <div class="name">Nemes Paul Adrian</div>
+        <div class="badge-row">
+            <span><i class="fas fa-map-marker-alt"></i> Timiș, Romania</span>
+            <span><i class="fas fa-mobile-alt"></i> <a href="tel:+40771480335">+40 771 480 335</a></span>
+            <span><i class="fas fa-envelope"></i> <a href="mailto:nemespaul96@gmail.com">nemespaul96@gmail.com</a></span>
+            <span><i class="fas fa-heartbeat"></i> 29 years</span>
+            <span class="lang-tag"><i class="fas fa-comment"></i> Romanian (Native)</span>
+            <span class="lang-tag" style="margin-left: 12px;"><i class="fas fa-language"></i> English (Conversational)</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <!-- LEFT SIDEBAR: skills, education, certificates -->
+        <div class="sidebar">
+            <div class="section">
+                <div class="section-title"><i class="fas fa-star"></i> Core Skills</div>
+                <div>
+                    <span class="skill-item">Microsoft Office</span>
+                    <span class="skill-item"><i class="fab fa-html5"></i> HTML / <i class="fab fa-css3-alt"></i> CSS / <i class="fab fa-js"></i> JS</span>
+                    <span class="skill-item"><i class="fab fa-php"></i> PHP</span>
+                    <span class="skill-item"><i class="fab fa-sass"></i> SASS</span>
+                    <span class="skill-item"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                    <span class="skill-item"><i class="fab fa-wordpress"></i> WordPress</span>
+                    <span class="skill-item"><i class="fas fa-photo-video"></i> Photoshop / Canva</span>
+                    <span class="skill-item"><i class="fab fa-figma"></i> Figma</span>
+                    <span class="skill-item"><i class="fas fa-robot"></i> AI Chatbots</span>
+                    <span class="skill-item"><i class="fab fa-html5"></i> HTML to PDF / PDF to <i class="fab fa-html5"></i> HTML</span>
+                    <span class="skill-item"><i class="fas fa-video"></i> Video Editing</span>
+                    <span class="skill-item"><i class="fas fa-chart-line"></i> SEO Optimization</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+                <div class="job-item">
+                    <div class="job-title">Highschool · Mathematics-Informatics</div>
+                    <div class="job-date">2011 – 2015</div>
+                </div>
+                <div class="job-item">
+                    <div class="job-title">Front-End Web Developer</div>
+                    <div class="company"><i class="fab fa-html5"></i> HTML Email Developer · ItSchool, Timișoara</div>
+                    <div class="job-date">2017</div>
+                    <ul class="job-desc" style="list-style-type: disc; margin-top: 6px;">
+                        <li><i class="fab fa-html5"></i> HTML, <i class="fab fa-css3-alt"></i> CSS, <i class="fab fa-sass"></i> SASS, <i class="fab fa-js"></i> JavaScript</li>
+                        <li>Responsive design & Email dev</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title"><i class="fas fa-award"></i> Certificates & tools</div>
+                <div>
+                    <span class="skill-item"><i class="fab fa-figma"></i> Figma to <i class="fab fa-html5"></i> HTML</span>
+                    <span class="skill-item"><i class="fas fa-brain"></i> AI Mockups to Website</span>
+                    <span class="skill-item"><i class="fas fa-globe"></i> Website Migration</span>
+                    <span class="skill-item"><i class="fas fa-database"></i> Backup & Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT CONTENT: only Work Experience now (Portfolio + About moved below) -->
+        <div class="right-content">
+            <!-- Work Experience -->
+            <div class="section">
+                <div class="section-title"><i class="fas fa-list-check"></i> Work Experience</div>
+
+                <!-- Website Admin -->
+                <div class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Website Admin & Developer</span>
+                        <span class="job-date">2013 – 2017</span>
+                    </div>
+                    <ul class="job-desc">
+                        <li><i class="fab fa-wordpress"></i> WordPress management & updates · Team Management</li>
+                        <li><i class="fas fa-database"></i> Data Entry · <i class="fas fa-image"></i> PSD to <i class="fab fa-html5"></i> HTML · <i class="fab fa-figma"></i> Figma to <i class="fab fa-html5"></i> HTML</li>
+                        <li><i class="fas fa-mobile-alt"></i> Website responsiveness, <i class="fas fa-universal-access"></i> Accessibility, <i class="fas fa-database"></i> Backup & updates</li>
+                    </ul>
+                </div>
+
+                <!-- Flex Supervisor Assistant + media -->
+                <div class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Supervisor Assistant & Product Operator</span>
+                        <span class="job-date">2016 – 2020</span>
+                    </div>
+                    <div class="company">Flex, Timișoara</div>
+                    <ul class="job-desc">
+                        <li>CNC machines · Conformal Coating · ICT testing</li>
+                        <li>Materials Supply · Technical Corrections · Reports & Training</li>
+                        <li>PCB Reworking & Repair · Production flow improvement</li>
+                    </ul>
+                    <!-- MEDIA GALLERY: videos + image from provided links -->
+					<div class="media-gallery">
+						<div class="media-card">
+							<video controls preload="metadata" style="width:100%; height:150px; object-fit:cover;">
+								<source src="https://i.imgur.com/J3EP1Oo.mp4" type="video/mp4">
+								Your browser does not support the video tag.
+							</video>
+							<img class="print-fallback" src="https://i.imgur.com/J3EP1Oo.jpg?fallback" alt="Conformal Coating" style="display: none;">
+							<div class="media-caption"><i class="fab fa-youtube"></i> <a href="https://i.imgur.com/J3EP1Oo.mp4">Conformal Coating job</a></div>
+						</div>
+						<div class="media-card">
+							<video controls preload="metadata" style="width:100%; height:150px; object-fit:cover;">
+								<source src="https://i.imgur.com/hEWPT14.mp4" type="video/mp4">
+								Your browser does not support the video tag.
+							</video>
+							<img class="print-fallback" src="https://i.imgur.com/hEWPT14.jpg?fallback" alt="Routing job" style="display: none;">
+							<div class="media-caption"><i class="fas fa-microchip"></i> <a href="https://i.imgur.com/hEWPT14.mp4">Routing / depaneling</a></div>
+						</div>
+						<div class="media-card">
+							<img src="https://i.imgur.com/rG3TivU.jpeg" alt="PCB rework and repair example">
+							<div class="media-caption"><i class="fas fa-solder"></i> PCB Rework & Repair</div>
+						</div>
+					</div>
+                </div>
+
+                <!-- Stock Market Investor -->
+                <div class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Stock Market Investor</span>
+                        <span class="job-date">2020 – present</span>
+                    </div>
+                    <div class="company">Self-directed · Global markets</div>
+                    <ul class="job-desc"><li>Fundamental & technical analysis</li></ul>
+                </div>
+
+                <!-- CNC Operator Sweden -->
+                <div class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">CNC Operator & Maintenance</span>
+                        <span class="job-date">2022 – 2023</span>
+                    </div>
+                    <div class="company">Sweden · Manufacturing sector</div>
+                    <ul class="job-desc"><li>CNC setup, troubleshooting, preventive maintenance</li><li>Quality assurance & workflow optimization</li></ul>
+                </div>
+
+                <!-- Freelancer Web Dev fulltime -->
+                <div class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Freelancer Web Development</span>
+                        <span class="job-date">2022 – present</span>
+                    </div>
+                    <div class="company">Worldwide clients · Full‑stack & consultation</div>
+                    <ul class="job-desc">
+                        <li>Website Consultation · Custom creation · Backups & Migration</li>
+                        <li><i class="fas fa-chart-line"></i> SEO Optimization · <i class="fab fa-figma"></i> Figma Design → <i class="fab fa-html5"></i> HTML / <i class="fab fa-css3-alt"></i> CSS</li>
+                        <li><i class="fas fa-robot"></i> AI websites · AI mockups to interactive websites</li>
+                        <li><i class="fas fa-chart-simple"></i> Performance tuning & <i class="fas fa-universal-access"></i> Accessibility audits</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- End of Work Experience section (inside right-content) -->
+        </div>
+        <!-- end of right-content -->
+    </div>
+    <!-- end main-grid -->
+
+    <!-- FULL WIDTH SECTIONS: Portfolio + About me (moved outside two-column grid) -->
+    <div class="full-width-sections">
+        <!-- PORTFOLIO SHOWCASE Freelance -->
+        <div class="section">
+            <div class="section-title">Freelance Portfolio · selected projects</div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://i.imgur.com/b0WLkam.png" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://www.upwork.com/freelancers/~0123a9f5d2aa810a42?p=2015727274602250240">Website Redesign</a></div>
+                    <div class="port-desc">HTML CSS JavaScript PHP</div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://i.imgur.com/dUVb0O8.png" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://www.upwork.com/freelancers/~0123a9f5d2aa810a42?p=2015732992206159872">Website Redesign</a></div>
+                    <div class="port-desc">HTML CSS JavaScript PHP</div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://i.imgur.com/rxPXcRA.jpeg" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://www.upwork.com/freelancers/~0123a9f5d2aa810a42?p=2015737983535652864">Website Creation</a></div>
+                    <div class="port-desc">Figma design to Website</div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://i.imgur.com/zrxRWTN.jpeg" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://www.upwork.com/freelancers/~0123a9f5d2aa810a42?p=2033443138690822144">Website Creation</a></div>
+                    <div class="port-desc">Figma design to Website</div>
+                </div>
+				<div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://i.imgur.com/hYiBP9h.jpeg" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://youcantoursjapan.com/">Website Manager</a></div>
+                    <div class="port-desc">Updates, Maintenance, Management</div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="placeholder-img"><img src="https://www.upwork.com/att/download/portfolio/persons/uid/2014592076764047669/profile/projects/files/1c8b44d7-ba0d-4e1c-9204-be70680fe317" alt="portfolio preview"></div>
+                    <div class="port-title"><a href="https://www.upwork.com/freelancers/~0123a9f5d2aa810a42?p=2040643049725440000">Wordpress Website Custom</a></div>
+                    <div class="port-desc">Wordpress, HTML, PHP, CSS, JS, Fully editable</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About me / Bio -->
+        <div class="section">
+            <div class="section-title">About me</div>
+            <div class="about-text">
+                <p>I started working on a WordPress website with friends back in high school. That's how I learned English by myself because my school didn’t offer English classes for my generation — I felt left behind, so I took the initiative to learn myself. During my 4 years working on the website, I craved full control and started learning HTML/CSS to make changes.<br><br>
+                After high school, I joined a global manufacturing company (Flex) while taking web development courses to certify my already strong skills. During that period, I handled everything from programming CNC machines, fixing errors, and improving workflow efficiency — cutting downtime and creating new roles that boosted performance for everyone.<br><br>
+                When COVID hit, I discovered stock market investing and started during the worst times possible, which gave me a resilient mindset. Later I moved to Sweden with my family for 2 years and worked as a CNC Operator & Maintenance.<br><br>
+                Today I’m a full‑time freelancer traveling between Romania and Sweden, helping clients worldwide with websites: from simple business presentations to custom plugins, large e‑commerce platforms, and AI‑powered implementations.<br><br>
+                <strong>Detail-oriented, obsessed with organization and performance.</strong> I love learning new things and solving problems in any niche. Cinema lover (2K+ productions watched, 4 years of viewing time) + comics & light novels enthusiast (1 year worth of reading crime, mystery, and fantasy).</p>
+            </div>
+            <div style="margin-top: 0.5rem; display: flex; gap: 8px; font-size: 0.75rem; color:#2c6e8f;">
+                <i class="fas fa-film"></i> 2000+ movies & series 
+                <i class="fas fa-book-open"></i> 200+ Fantasy, mystery, crime novels
+            </div>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; background: #ffffff; padding: 0 2rem 1rem 2rem;">
+        <button class="print-btn" id="printPDFbtn"><i class="fas fa-print"></i> Save as PDF (via Print)</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('printPDFbtn').addEventListener('click', function() {
+        window.print();
+    });
+</script>
+</body>
+</html>
